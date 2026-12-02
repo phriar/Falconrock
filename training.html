@@ -108,6 +108,19 @@
   .download-cta{background:linear-gradient(135deg,var(--steel),var(--deep));padding:5rem 5vw;text-align:center;border-top:1px solid rgba(46,53,61,0.24)}
   .download-cta h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:2.2rem;text-transform:uppercase;color:var(--white);letter-spacing:1px;margin-bottom:1rem}
   .download-cta p{font-size:1.05rem;color:var(--silver);margin-bottom:2rem;max-width:550px;margin-left:auto;margin-right:auto;line-height:1.7}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .guide-form{max-width:640px;margin:0 auto}
+  .guide-form-row{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+  .guide-form input[type=email]{flex:1 1 240px;padding:.9rem 1.2rem;background:rgba(255,255,255,0.85);border:1px solid rgba(46,53,61,0.32);color:var(--light);font-family:'Source Serif 4',Georgia,serif;font-size:1rem;transition:border-color .3s}
+  .guide-form input[type=email]:focus{border-color:var(--accent);outline:none}
+  .guide-form .btn{flex:0 1 auto;justify-content:center;white-space:normal;text-align:center;font-size:.75rem;letter-spacing:1.5px;padding:1rem 1.6rem}
+  .download-cta .guide-form-note{font-size:.85rem;opacity:.75;margin:1rem auto 0}
+  .guide-form-error{display:none;margin:1rem auto 0;max-width:640px;padding:.8rem 1rem;border-left:3px solid #e07a6a;background:rgba(224,122,106,.08);color:var(--light);font-size:.9rem;line-height:1.5;text-align:left}
+  .guide-form-error.show{display:block}
+  .guide-form-error a{color:var(--accent)}
+  .download-cta .guide-form-success{display:none;font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:1px;color:var(--accent);margin-bottom:0}
+  .download-cta .guide-form-success.show{display:block}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
   footer{background:var(--deep);border-top:1px solid rgba(46,53,61,0.16);padding:2.5rem 5vw;display:flex;justify-content:space-between;align-items:center}
   footer p{font-family:'Montserrat',sans-serif;font-weight:400;font-size:.8rem;letter-spacing:2px;color:var(--silver)}
@@ -200,11 +213,7 @@ nav{border-bottom-color:rgba(46,53,61,.14)!important}
     <h1 class="page-title">Your Data Stays<br><span class="gold">Yours.</span><br>AI on Your Own Hardware.</h1>
     <p class="page-subtitle">Cloud AI is powerful — but every prompt you send is a data transfer you don't fully control. This guide explains why small businesses with sensitive operations are switching to on-premises AI, what it actually takes to deploy, and how to get started without an enterprise IT budget.</p>
     <div class="hero-actions">
-      <a href="#" onclick="downloadGuide(event)" class="btn btn-primary">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2V10M8 10L5 7M8 10L11 7M3 13H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        Download PDF Guide
-      </a>
-      <a href="#start" class="btn btn-outline">Read Online</a>
+      <a href="#module1" class="btn btn-primary">Read Online</a>
     </div>
   </div>
 </div>
@@ -213,7 +222,7 @@ nav{border-bottom-color:rgba(46,53,61,.14)!important}
   <div class="meta-item"><div class="meta-value">6</div><div class="meta-label">Core Sections</div></div>
   <div class="meta-item"><div class="meta-value">Local</div><div class="meta-label">Runs On Your Hardware</div></div>
   <div class="meta-item"><div class="meta-value">Free</div><div class="meta-label">No Sign-Up Required</div></div>
-  <div class="meta-item"><div class="meta-value">2025</div><div class="meta-label">Current Edition</div></div>
+  <div class="meta-item"><div class="meta-value">2026</div><div class="meta-label">Edition</div></div>
 </div>
 
 <!-- TABLE OF CONTENTS -->
@@ -488,12 +497,18 @@ nav{border-bottom-color:rgba(46,53,61,.14)!important}
 <!-- PRINT CTA -->
 <div class="download-cta reveal">
   <h2>Save This Guide</h2>
-  <p>Print or save a PDF copy — formatted cleanly for sharing with your leadership, compliance officer, or legal counsel.</p>
-  <a href="#" onclick="downloadGuide(event)" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:.6rem">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2V10M8 10L5 7M8 10L11 7M3 13H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-    Download PDF
-  </a>
-  <p style="font-size:.85rem;color:var(--silver);margin-top:1.5rem;opacity:.7">No email required. No signup. Just the guide.</p>
+  <p>A PDF edition, formatted for sharing with your leadership, compliance officer, or legal counsel, is on the way.</p>
+  <form id="guideForm" class="guide-form" novalidate>
+    <input type="hidden" name="source" value="AI guide">
+    <label for="guide-email" class="sr-only">Email address (optional)</label>
+    <div class="guide-form-row">
+      <input type="email" id="guide-email" name="email" autocomplete="email" placeholder="you@company.com" aria-describedby="guide-form-note">
+      <button type="submit" class="btn btn-primary" id="guideSubmit">Send me updates and the PDF when it's ready</button>
+    </div>
+    <p class="guide-form-note" id="guide-form-note">Optional. The guide stays free to read online. Sign-ups are delivered through our form provider (Formspree).</p>
+    <div class="guide-form-error" id="guideError" role="alert"></div>
+  </form>
+  <p class="guide-form-success" id="guideSuccess" role="status" aria-live="polite" tabindex="-1">Thanks. We'll email you when the PDF is ready.</p>
 </div>
 
 <!-- CONSULT CTA -->
@@ -530,10 +545,44 @@ nav{border-bottom-color:rgba(46,53,61,.14)!important}
   hamburger.addEventListener('click',()=>{const isOpen=mobileMenu.classList.contains('open');if(isOpen){closeMobileMenu()}else{hamburger.classList.add('open');mobileMenu.classList.add('open');mobileOverlay.classList.add('open');document.body.style.overflow='hidden'}});
   mobileOverlay.addEventListener('click',closeMobileMenu);
 
-  function downloadGuide(e){
+  // Optional guide sign-up -> same Formspree endpoint as private-ai.html / contact.html.
+  // The hidden "source" field marks these as "AI guide" sign-ups.
+  const guideForm=document.getElementById('guideForm');
+  const guideErr=document.getElementById('guideError');
+  const guideBtn=document.getElementById('guideSubmit');
+  const guideBtnText=guideBtn.textContent;
+  guideForm.addEventListener('submit',async(e)=>{
     e.preventDefault();
-    window.print();
-  }
+    guideErr.classList.remove('show');
+    const email=document.getElementById('guide-email');
+    if(!email.value.trim()||!email.checkValidity()){
+      guideErr.textContent='Please enter a valid email address.';
+      guideErr.classList.add('show');
+      email.focus();
+      return;
+    }
+    guideBtn.disabled=true;guideBtn.textContent='Sending...';
+    try{
+      const res=await fetch('https://formspree.io/f/xpqyagkz',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          _subject:'AI guide sign-up',
+          source:guideForm.elements.source.value,
+          interest:'AI guide updates and PDF',
+          email:email.value.trim()
+        })
+      });
+      if(!res.ok)throw new Error('Submission failed');
+      guideForm.style.display='none';
+      const ok=document.getElementById('guideSuccess');
+      ok.classList.add('show');ok.focus();
+    }catch(err){
+      guideErr.innerHTML='There was a problem signing you up. Please email <a href="mailto:simon.holt@falconrockconsulting.com">simon.holt@falconrockconsulting.com</a> and we\'ll add you.';
+      guideErr.classList.add('show');
+      guideBtn.disabled=false;guideBtn.textContent=guideBtnText;
+    }
+  });
 </script>
 <style>
 @media print{
